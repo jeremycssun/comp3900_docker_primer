@@ -8,8 +8,8 @@ services:
   app:
     # TODO: you will need to add to this
     build: ./backend
-    ports:
-      - "9999:9900" # mapping the external port 9999 to container's internal port 9900 (on your computer use localhost:9999)
+    expose:
+      - "9900" # mapping the external port 9999 to container's internal port 9900 (on your computer use localhost:9999)
     environment:
       - REDIS_HOST=redis
   frontend:
@@ -18,6 +18,6 @@ services:
     ports:
       - "3901:3000" # mapping the external port 3333 to container's internal port 3000 (on your computer use localhost:3333)
     environment:
-      - REACT_APP_BACKEND_URL=http://localhost:9999 # this defines the URL the frontend makes requests to
+      - REACT_APP_BACKEND_URL=http://app:9900 # this defines the URL the frontend makes requests to
     depends_on:
       - app # this depends on the backend container (which we called web at the top of this file)
