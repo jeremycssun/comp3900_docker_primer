@@ -8,8 +8,8 @@ services:
   app:
     # TODO: you will need to add to this
     build: ./backend
-    expose:
-      - "9900" # mapping the external port 9999 to container's internal port 9900 (on your computer use localhost:9999)
+    ports:
+      - "9900:9900" # mapping the external port 9999 to container's internal port 9900 (on your computer use localhost:9999)
     environment:
       - REDIS_HOST=redis
   frontend:
